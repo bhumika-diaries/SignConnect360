@@ -1,0 +1,60 @@
+
+/* =====================================
+   SIGNCONNECT 360 — CYBERPUNK THEMES
+===================================== */
+
+/* DARK CYBERPUNK THEME (DEFAULT) */
+
+:root {
+    color-scheme: dark;
+
+    --bg: #0D0D0D;
+    --text: #F2F2F2;
+    --surface: #151515;
+    --panel: #111111;
+
+    --green: #00FF00;
+    --magenta: #FF00FF;
+    --cyan: #00FFFF;
+    --red: #FF0000;
+    --gold: #FFD700;
+
+    --border: rgba(0, 255, 255, 0.3);
+    --muted: #A0A0A0;
+
+    --glow: 0 0 12px rgba(0, 255, 0, 0.5);
+    --magenta-glow: 0 0 12px rgba(255, 0, 255, 0.45);
+    --panel-glow: 0 0 18px rgba(0, 255, 255, 0.12);
+
+    --button-text: #0D0D0D;
+    --ghost-bg: rgba(0, 255, 255, 0.08);
+    --focus: #FFD700;
+}
+
+/* LIGHT CYBERPUNK THEME */
+
+[data-theme="light"] {
+    color-scheme: light;
+
+    --bg: #F2F4F7;
+    --text: #171717;
+    --surface: #FFFFFF;
+    --panel: #E8EDF2;
+
+    --green: #008000;
+    --magenta: #B000B0;
+    --cyan: #007D99;
+    --red: #C62828;
+    --gold: #A87900;
+
+    --border: rgba(0, 125, 153, 0.35);
+    --muted: #555D66;
+
+    --glow: 0 0 10px rgba(0, 128, 0, 0.15);
+    --magenta-glow: 0 0 10px rgba(176, 0, 176, 0.12);
+    --panel-glow: 0 0 12px rgba(0, 125, 153, 0.08);
+
+    --button-text: #FFFFFF;
+    --ghost-bg: rgba(0, 125, 153, 0.08);
+    --focus: #A87900;
+}
