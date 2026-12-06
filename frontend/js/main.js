@@ -5,9 +5,12 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
+    // =====================================
     // MODE SWITCHING
-    const signModeBtn = document.getElementById("signModeBtn");
-    const speechModeBtn = document.getElementById("speechModeBtn");
+    // =====================================
+
+    const signModeBtn = document.getElementById("signModeButton");
+    const speechModeBtn = document.getElementById("speechModeButton");
 
     const signWorkspace = document.getElementById("signWorkspace");
     const speechWorkspace = document.getElementById("speechWorkspace");
@@ -30,7 +33,11 @@ document.addEventListener("DOMContentLoaded", () => {
     signModeBtn?.addEventListener("click", () => switchMode("sign"));
     speechModeBtn?.addEventListener("click", () => switchMode("speech"));
 
+
+    // =====================================
     // CAMERA PREVIEW
+    // =====================================
+
     const cameraPreview = document.getElementById("cameraPreview");
     const cameraPlaceholder = document.getElementById("cameraPlaceholder");
     const startCameraBtn = document.getElementById("startCamera");
@@ -108,7 +115,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (stopCameraBtn) stopCameraBtn.disabled = true;
 
-    // SPEECH INPUT PLACEHOLDER
+
+    // =====================================
+    // SPEECH INPUT
+    // =====================================
+
     const startSpeechBtn = document.getElementById("startSpeech");
     const speechStatus = document.getElementById("speechStatus");
     const messageInput = document.getElementById("messageInput");
@@ -170,7 +181,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+
+    // =====================================
     // TEXT SUBMISSION PLACEHOLDER
+    // =====================================
+
     const convertTextBtn = document.getElementById("convertText");
 
     convertTextBtn?.addEventListener("click", () => {
@@ -189,7 +204,105 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+
+    // =====================================
+    // COMMUNITY FEEDBACK — EMAILJS
+    // =====================================
+
+    const feedbackForm = document.getElementById("feedbackForm");
+    const feedbackStatus = document.getElementById("feedbackStatus");
+
+    const feedbackSubmitBtn = feedbackForm?.querySelector('button[type="submit"]');
+
+    // Replace these three values with your EmailJS details.
+    const EMAILJS_PUBLIC_KEY = "HPcrk7bjaaQK0nu14";
+    const EMAILJS_SERVICE_ID = "service_1n047vg";
+    const EMAILJS_TEMPLATE_ID = "template_n1ccvan";
+    const THANK_YOU_TEMPLATE_ID = "template_1w6qf50";
+
+    // Initialize EmailJS
+    emailjs.init({
+         publicKey: EMAILJS_PUBLIC_KEY
+});
+
+    if (feedbackForm) {
+        feedbackForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            if (!window.emailjs) {
+                feedbackStatus.textContent =
+                    "Email service is unavailable. Please refresh and try again.";
+                return;
+            }
+
+            const userName = document.getElementById("feedbackName")?.value.trim();
+            const userEmail = document.getElementById("feedbackEmail")?.value.trim();
+            const feedbackMessage = document.getElementById("feedbackMessage")?.value.trim();
+
+            if (!userName || !userEmail || !feedbackMessage) {
+                feedbackStatus.textContent = "Please complete all fields.";
+                return;
+            }
+
+            const templateParams = {
+                user_name: userName,
+                user_email: userEmail,
+                feedback_message: feedbackMessage
+            };
+
+            try {
+                if (feedbackSubmitBtn) {
+                    feedbackSubmitBtn.disabled = true;
+                    feedbackSubmitBtn.textContent = "SENDING...";
+                }
+
+                feedbackStatus.textContent = "Sending your feedback...";
+
+                // 1. Send feedback notification to the project owner
+await emailjs.send(
+    EMAILJS_SERVICE_ID,
+    EMAILJS_TEMPLATE_ID,
+    templateParams
+);
+
+// 2. Send thank-you email to the visitor
+try {
+    await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        THANK_YOU_TEMPLATE_ID,
+        templateParams
+    );
+} catch (confirmationError) {
+    console.error(
+        "Thank-you email error:",
+        confirmationError.status,
+        confirmationError.text
+    );
+}
+
+// Show success message
+feedbackStatus.textContent =
+    "Thank you! Your feedback has been sent successfully.";
+
+            } catch (error) {
+                console.error("EmailJS error:", error);
+
+                feedbackStatus.textContent =
+                    "Unable to send feedback right now. Please try again.";
+            } finally {
+                if (feedbackSubmitBtn) {
+                    feedbackSubmitBtn.disabled = false;
+                    feedbackSubmitBtn.textContent = "SEND FEEDBACK";
+                }
+            }
+        });
+    }
+
+
+    // =====================================
     // INITIAL STATE
+    // =====================================
+
     switchMode("sign");
 
     console.log("SignConnect 360 frontend initialized successfully.");

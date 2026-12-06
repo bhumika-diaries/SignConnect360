@@ -1,60 +1,85 @@
 
-/* =====================================
-   SIGNCONNECT 360 — CYBERPUNK THEMES
-===================================== */
+/* =========================================
+   SIGNCONNECT 360 — REFINED CYBERPUNK THEMES
+   Deep Navy • Slate Blue • Mint Green
+========================================= */
 
-/* DARK CYBERPUNK THEME (DEFAULT) */
+
+/* =========================================
+   DARK THEME — DEFAULT
+========================================= */
 
 :root {
     color-scheme: dark;
 
-    --bg: #0D0D0D;
-    --text: #F2F2F2;
-    --surface: #151515;
-    --panel: #111111;
+    /* Backgrounds */
+    --bg: #051824;
+    --surface: #10232F;
+    --panel: #162936;
 
-    --green: #00FF00;
-    --magenta: #FF00FF;
-    --cyan: #00FFFF;
-    --red: #FF0000;
-    --gold: #FFD700;
+    /* Text */
+    --text: #EDF5F5;
+    --muted: #A9BAC3;
 
-    --border: rgba(0, 255, 255, 0.3);
-    --muted: #A0A0A0;
+    /* Accent colours */
+    --green: #27E9B5;
+    --cyan: #8BDACB;
+    --magenta: #8BDACB;
+    --red: #FF7777;
+    --gold: #D5C59A;
 
-    --glow: 0 0 12px rgba(0, 255, 0, 0.5);
-    --magenta-glow: 0 0 12px rgba(255, 0, 255, 0.45);
-    --panel-glow: 0 0 18px rgba(0, 255, 255, 0.12);
+    /* Borders */
+    --border: rgba(139, 218, 203, 0.22);
 
-    --button-text: #0D0D0D;
-    --ghost-bg: rgba(0, 255, 255, 0.08);
-    --focus: #FFD700;
+    /* Glow effects */
+    --glow: 0 0 12px rgba(39, 233, 181, 0.25);
+    --magenta-glow: 0 0 12px rgba(139, 218, 203, 0.15);
+    --panel-glow: 0 0 18px rgba(39, 233, 181, 0.08);
+
+    /* Buttons */
+    --button-text: #051824;
+    --ghost-bg: rgba(39, 233, 181, 0.08);
+
+    /* Accessibility */
+    --focus: #27E9B5;
 }
 
-/* LIGHT CYBERPUNK THEME */
+
+/* =========================================
+   LIGHT THEME
+========================================= */
 
 [data-theme="light"] {
     color-scheme: light;
 
-    --bg: #F2F4F7;
-    --text: #171717;
+    /* Backgrounds */
+    --bg: #F2F6F5;
     --surface: #FFFFFF;
-    --panel: #E8EDF2;
+    --panel: #E7EFED;
 
-    --green: #008000;
-    --magenta: #B000B0;
-    --cyan: #007D99;
-    --red: #C62828;
-    --gold: #A87900;
+    /* Text */
+    --text: #162936;
+    --muted: #526875;
 
-    --border: rgba(0, 125, 153, 0.35);
-    --muted: #555D66;
+    /* Accent colours */
+    --green: #087F68;
+    --cyan: #3B5265;
+    --magenta: #3B5265;
+    --red: #B54747;
+    --gold: #80652F;
 
-    --glow: 0 0 10px rgba(0, 128, 0, 0.15);
-    --magenta-glow: 0 0 10px rgba(176, 0, 176, 0.12);
-    --panel-glow: 0 0 12px rgba(0, 125, 153, 0.08);
+    /* Borders */
+    --border: rgba(59, 82, 101, 0.25);
 
+    /* Glow effects */
+    --glow: 0 0 12px rgba(8, 127, 104, 0.15);
+    --magenta-glow: 0 0 12px rgba(59, 82, 101, 0.10);
+    --panel-glow: 0 0 18px rgba(59, 82, 101, 0.08);
+
+    /* Buttons */
     --button-text: #FFFFFF;
-    --ghost-bg: rgba(0, 125, 153, 0.08);
-    --focus: #A87900;
+    --ghost-bg: rgba(8, 127, 104, 0.08);
+
+    /* Accessibility */
+    --focus: #087F68;
 }

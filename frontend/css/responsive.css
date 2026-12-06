@@ -1,134 +1,511 @@
 
 /* =====================================
    SIGNCONNECT 360 — RESPONSIVE DESIGN
+   Desktop | Tablet | Mobile
 ===================================== */
 
-/* TABLETS */
+
+/* =====================================
+   01. TABLETS & SMALL LAPTOPS
+===================================== */
 
 @media (max-width: 1024px) {
 
-    .workspace,
-    .communication-workspace {
-        grid-template-columns: 1fr;
+    /* MAIN SECTIONS */
+
+    .communication-section,
+    .features-section,
+    .about-section,
+    .tutorial-section,
+    .demo-section,
+    .reviews-section,
+    .faq-section {
+        width: 92%;
     }
+
+    /* NAVIGATION */
+
+    .navbar {
+        padding: 16px 4%;
+        gap: 18px;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    /* COMMUNICATION WORKSPACE */
+
+    .detection-layout,
+    .reverse-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .camera-panel,
+    .results-panel,
+    .input-panel,
+    .avatar-panel {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .camera-preview {
+        min-height: 340px;
+    }
+
+    #avatarContainer {
+        min-height: 350px;
+    }
+
+    /* FEATURES */
+
+    .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* WHY US */
+
+    .why-us-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* ABOUT */
+
+    .about-content {
+        gap: 30px;
+    }
+
+    .about-image,
+    .about-description {
+        min-width: 0;
+    }
+
+    /* TUTORIAL */
+
+    .tutorial-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =====================================
+   02. MOBILE DEVICES
+===================================== */
+
+@media (max-width: 768px) {
+
+    /* GENERAL */
+
+    body {
+        overflow-x: hidden;
+    }
+
+    .communication-section,
+    .features-section,
+    .about-section,
+    .tutorial-section,
+    .demo-section,
+    .reviews-section,
+    .faq-section {
+        width: 92%;
+        padding-top: 55px;
+        padding-bottom: 55px;
+    }
+
+    .section-heading {
+        margin-bottom: 28px;
+    }
+
+    .section-heading h2,
+    .workspace-heading h2 {
+        font-size: clamp(1.5rem, 5vw, 2rem);
+        line-height: 1.2;
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+        position: relative;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 15px 4%;
+    }
+
+    .logo {
+        font-size: 1.25rem;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+    }
+
+    .nav-actions {
+        gap: 12px;
+    }
+
+    /* MODE SWITCH */
+
+    .mode-switch-section {
+        margin-bottom: 25px;
+    }
+
+    .mode-heading {
+        margin-bottom: 16px;
+    }
+
+    .mode-switch {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .mode-button {
+        width: 100%;
+        min-height: 48px;
+    }
+
+    /* WORKSPACE */
+
+    .workspace {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .workspace-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .workspace-heading > div {
+        width: 100%;
+    }
+
+    .status-indicator {
+        align-self: flex-start;
+    }
+
+    .detection-layout,
+    .reverse-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    /* CAMERA */
 
     .camera-panel,
     .results-panel {
         width: 100%;
+        min-width: 0;
     }
 
-    .about-content {
-        gap: 25px;
+    .camera-preview {
+        width: 100%;
+        min-height: 280px;
     }
 
-    .avatar-container {
-        min-height: 350px;
-    }
-}
-
-/* MOBILE DEVICES */
-
-@media (max-width: 768px) {
-
-    .container {
-        width: 94%;
-    }
-
-    header,
-    .navbar {
-        flex-wrap: wrap;
-    }
-
-    .nav-links {
-        gap: 12px;
-        flex-wrap: wrap;
-    }
-
-    .workspace {
-        grid-template-columns: 1fr;
-        gap: 18px;
-    }
-
-    .camera-container {
-        min-height: 250px;
-    }
-
-    .camera-container video {
+    .camera-preview video {
         width: 100%;
         height: 100%;
         object-fit: cover;
     }
 
-    .mode-switch {
+    .camera-controls {
+        display: flex;
         flex-wrap: wrap;
         gap: 10px;
     }
 
-    .about-content {
+    .camera-controls button {
+        flex: 1 1 140px;
+    }
+
+    /* OUTPUT */
+
+    .output-controls {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .output-card {
+        min-width: 0;
+    }
+
+    /* SPEECH / TEXT TO SIGN */
+
+    .input-panel,
+    .avatar-panel {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .input-controls {
+        display: flex;
         flex-direction: column;
+        gap: 10px;
+    }
+
+    .input-controls button {
+        width: 100%;
+    }
+
+    #messageInput {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #avatarContainer {
+        width: 100%;
+        min-height: 280px;
+    }
+
+    /* FEATURES */
+
+    .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    /* WHY US */
+
+    .why-us-section {
+        padding: 55px 4%;
+    }
+
+    .why-us-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    /* ABOUT */
+
+    .about-content {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
     }
 
     .about-image,
-    .about-text {
+    .about-description {
         width: 100%;
     }
+
+    /* TUTORIAL */
+
+    .tutorial-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    /* DEMO */
 
     .demo-video {
         width: 100%;
     }
 
-    .footer-content {
-        flex-direction: column;
+    /* REVIEWS */
+
+    .reviews-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    /* CTA */
+
+    .cta-section {
+        padding: 55px 5%;
+    }
+
+    .cta-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    /* FOOTER */
+
+    .footer {
+        padding: 40px 5% 25px;
         text-align: center;
     }
 
-    h1 {
-        font-size: 1.8rem;
+    .footer-brand {
+        align-items: center;
     }
 
-    h2 {
-        font-size: 1.4rem;
+    .footer-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px 20px;
     }
 
-    button {
+    /* BUTTONS */
+
+    button,
+    .button {
         max-width: 100%;
     }
+
 }
 
-/* SMALL MOBILE DEVICES */
+
+/* =====================================
+   03. SMALL MOBILE DEVICES
+===================================== */
 
 @media (max-width: 480px) {
+
+    /* GENERAL */
 
     body {
         font-size: 14px;
     }
 
-    .container {
-        width: 92%;
+    .communication-section,
+    .features-section,
+    .about-section,
+    .tutorial-section,
+    .demo-section,
+    .reviews-section,
+    .faq-section {
+        width: 94%;
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .section-heading h2,
+    .workspace-heading h2 {
+        font-size: 1.5rem;
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+        padding: 14px 3%;
+    }
+
+    .logo {
+        font-size: 1.1rem;
     }
 
     .nav-links {
+        gap: 10px 14px;
+        font-size: 11px;
+    }
+
+    .nav-actions {
+        gap: 8px;
+    }
+
+    .profile-link {
+        font-size: 11px;
+    }
+
+    /* WORKSPACE */
+
+    .workspace {
+        padding: 15px;
+    }
+
+    .mode-button {
+        padding: 13px 10px;
         font-size: 12px;
     }
 
-    .camera-container {
-        min-height: 210px;
+    .workspace-heading h2 {
+        font-size: 1.4rem;
     }
 
-    .output-card {
-        padding: 12px;
+    /* CAMERA */
+
+    .camera-preview {
+        min-height: 220px;
     }
 
-    .mode-switch button {
+    .camera-controls {
+        flex-direction: column;
+    }
+
+    .camera-controls button {
         width: 100%;
     }
 
-    .avatar-container {
-        min-height: 260px;
+    /* OUTPUT */
+
+    .output-card {
+        padding: 14px;
     }
+
+    /* FEATURES */
+
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    /* WHY US */
+
+    .why-us-section {
+        padding: 40px 3%;
+    }
+
+    .why-us-content {
+        grid-template-columns: 1fr;
+    }
+
+    /* TUTORIAL */
+
+    .tutorial-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* AVATAR */
+
+    #avatarContainer {
+        min-height: 230px;
+    }
+
+    /* CTA */
+
+    .cta-actions {
+        flex-direction: column;
+    }
+
+    .cta-actions .button {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* FOOTER */
+
+    .footer-links {
+        flex-direction: column;
+        gap: 12px;
+    }
+
 }
 
-/* ACCESSIBILITY */
+
+/* =====================================
+   04. HIDDEN WORKSPACE FIX
+===================================== */
+
+.workspace[hidden] {
+    display: none !important;
+}
+
+
+/* =====================================
+   05. ACCESSIBILITY
+===================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -140,4 +517,5 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
+
 }
