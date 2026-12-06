@@ -1,47 +1,196 @@
 
 // =====================================
-// SIGNCONNECT 360 — THEME SWITCHER
+// SIGNCONNECT 360 — MAIN JAVASCRIPT
 // =====================================
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const themeToggle = document.getElementById("themeToggle");
+    // MODE SWITCHING
+    const signModeBtn = document.getElementById("signModeBtn");
+    const speechModeBtn = document.getElementById("speechModeBtn");
 
-    // Load previously saved theme
-    const savedTheme = localStorage.getItem("signconnect-theme") || "dark";
+    const signWorkspace = document.getElementById("signWorkspace");
+    const speechWorkspace = document.getElementById("speechWorkspace");
 
-    function applyTheme(theme) {
-        document.documentElement.setAttribute("data-theme", theme);
+    function switchMode(mode) {
+        if (!signWorkspace || !speechWorkspace) return;
 
-        localStorage.setItem("signconnect-theme", theme);
+        const isSignMode = mode === "sign";
 
-        if (themeToggle) {
-            const isDark = theme === "dark";
+        signWorkspace.hidden = !isSignMode;
+        speechWorkspace.hidden = isSignMode;
 
-            themeToggle.textContent = isDark
-                ? "☀ Light Mode"
-                : "☾ Dark Mode";
+        signModeBtn?.classList.toggle("active", isSignMode);
+        speechModeBtn?.classList.toggle("active", !isSignMode);
 
-            themeToggle.setAttribute("aria-label",
-                isDark ? "Switch to light theme" : "Switch to dark theme"
-            );
+        signModeBtn?.setAttribute("aria-pressed", String(isSignMode));
+        speechModeBtn?.setAttribute("aria-pressed", String(!isSignMode));
+    }
 
-            themeToggle.setAttribute("aria-pressed", String(!isDark));
+    signModeBtn?.addEventListener("click", () => switchMode("sign"));
+    speechModeBtn?.addEventListener("click", () => switchMode("speech"));
+
+    // CAMERA PREVIEW
+    const cameraPreview = document.getElementById("cameraPreview");
+    const cameraPlaceholder = document.getElementById("cameraPlaceholder");
+    const startCameraBtn = document.getElementById("startCamera");
+    const stopCameraBtn = document.getElementById("stopCamera");
+    const cameraStatus = document.getElementById("cameraStatus");
+
+    let cameraStream = null;
+
+    function updateCameraStatus(message) {
+        if (cameraStatus) {
+            cameraStatus.textContent = message;
         }
     }
 
-    // Apply theme when website loads
-    applyTheme(savedTheme);
+    async function startCamera() {
+        if (!navigator.mediaDevices?.getUserMedia) {
+            updateCameraStatus("Camera access is not supported in this browser.");
+            return;
+        }
 
-    // Switch theme when button is clicked
-    themeToggle?.addEventListener("click", () => {
-        const currentTheme =
-            document.documentElement.getAttribute("data-theme") || "dark";
+        try {
+            cameraStream = await navigator.mediaDevices.getUserMedia({
+                video: true,
+                audio: false
+            });
 
-        const newTheme = currentTheme === "dark" ? "light" : "dark";
+            cameraPreview.srcObject = cameraStream;
+            cameraPreview.hidden = false;
 
-        applyTheme(newTheme);
+            if (cameraPlaceholder) {
+                cameraPlaceholder.hidden = true;
+            }
+
+            await cameraPreview.play();
+
+            updateCameraStatus("Camera active — recognition is not connected yet.");
+
+            if (startCameraBtn) startCameraBtn.disabled = true;
+            if (stopCameraBtn) stopCameraBtn.disabled = false;
+
+        } catch (error) {
+            console.error("Camera error:", error);
+
+            if (error.name === "NotAllowedError") {
+                updateCameraStatus("Camera permission denied. Please allow camera access.");
+            } else {
+                updateCameraStatus("Unable to start camera. Please try again.");
+            }
+        }
+    }
+
+    function stopCamera() {
+        if (cameraStream) {
+            cameraStream.getTracks().forEach(track => track.stop());
+            cameraStream = null;
+        }
+
+        if (cameraPreview) {
+            cameraPreview.srcObject = null;
+            cameraPreview.hidden = true;
+        }
+
+        if (cameraPlaceholder) {
+            cameraPlaceholder.hidden = false;
+        }
+
+        updateCameraStatus("Camera stopped.");
+
+        if (startCameraBtn) startCameraBtn.disabled = false;
+        if (stopCameraBtn) stopCameraBtn.disabled = true;
+    }
+
+    startCameraBtn?.addEventListener("click", startCamera);
+    stopCameraBtn?.addEventListener("click", stopCamera);
+
+    if (stopCameraBtn) stopCameraBtn.disabled = true;
+
+    // SPEECH INPUT PLACEHOLDER
+    const startSpeechBtn = document.getElementById("startSpeech");
+    const speechStatus = document.getElementById("speechStatus");
+    const messageInput = document.getElementById("messageInput");
+
+    const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    let recognition = null;
+
+    if (SpeechRecognition) {
+        recognition = new SpeechRecognition();
+        recognition.lang = "en-IN";
+        recognition.continuous = false;
+        recognition.interimResults = false;
+
+        recognition.onresult = event => {
+            const transcript = event.results[0][0].transcript;
+
+            if (messageInput) {
+                messageInput.value = transcript;
+            }
+
+            if (speechStatus) {
+                speechStatus.textContent = "Speech captured successfully.";
+            }
+        };
+
+        recognition.onerror = () => {
+            if (speechStatus) {
+                speechStatus.textContent = "Speech recognition failed. Please try again.";
+            }
+        };
+
+        recognition.onend = () => {
+            if (startSpeechBtn) startSpeechBtn.disabled = false;
+        };
+    }
+
+    startSpeechBtn?.addEventListener("click", () => {
+        if (!recognition) {
+            if (speechStatus) {
+                speechStatus.textContent =
+                    "Speech recognition is not supported in this browser.";
+            }
+            return;
+        }
+
+        try {
+            recognition.start();
+            startSpeechBtn.disabled = true;
+
+            if (speechStatus) {
+                speechStatus.textContent = "Listening...";
+            }
+        } catch (error) {
+            if (speechStatus) {
+                speechStatus.textContent = "Please wait and try again.";
+            }
+        }
     });
 
-    console.log("SignConnect 360 theme initialized.");
+    // TEXT SUBMISSION PLACEHOLDER
+    const convertTextBtn = document.getElementById("convertText");
+
+    convertTextBtn?.addEventListener("click", () => {
+        const text = messageInput?.value.trim();
+
+        if (!text) {
+            if (speechStatus) {
+                speechStatus.textContent = "Please enter or speak a message first.";
+            }
+            return;
+        }
+
+        if (speechStatus) {
+            speechStatus.textContent =
+                "Message ready. 3D sign animation will be connected later.";
+        }
+    });
+
+    // INITIAL STATE
+    switchMode("sign");
+
+    console.log("SignConnect 360 frontend initialized successfully.");
 });

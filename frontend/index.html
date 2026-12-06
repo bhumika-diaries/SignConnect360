@@ -4,110 +4,321 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="SignConnect 360 - Making communication accessible through Indian Sign Language.">
+    <meta name="description" content="SignConnect 360 makes communication more accessible through Indian Sign Language recognition, speech and visual sign translation.">
 
-    <title>SignConnect 360</title>
+    <title>SignConnect 360 | Accessible Communication</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/themes.css">
     <link rel="stylesheet" href="css/responsive.css">
 </head>
 
-<body data-theme="light">
+<body>
 
-    <!-- NAVIGATION BAR -->
+    <!-- HEADER -->
     <header class="navbar">
-        <a href="#home" class="logo">
-            SIGNCONNECT<span>360</span>
-        </a>
+        <a href="#home" class="logo">SIGNCONNECT<span>360</span></a>
 
-        <nav class="nav-links">
-            <a href="#home">Home</a>
-            <a href="#features">Features</a>
-            <a href="#why-us">Why Us</a>
-            <a href="#tutorials">Tutorials</a>
-            <a href="#reviews">Reviews</a>
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="#home" class="active">HOME</a>
+            <a href="#about">ABOUT</a>
+            <a href="#demo">DEMO</a>
+            <a href="learning.html">LEARN</a>
         </nav>
 
         <div class="nav-actions">
-            <a href="learning.html" class="learning-btn">Learning ↗</a>
-
-            <button id="themeToggle" class="theme-toggle"
-                type="button" aria-label="Switch theme">
-                DARK MODE
+            <button id="themeToggle"
+                    class="icon-button"
+                    aria-label="Switch to dark theme"
+                    type="button">
+                ☾
             </button>
+
+            <a href="profile.html" class="profile-link">PROFILE</a>
         </div>
     </header>
 
 
-    <main>
+    <!-- HOME / COMMUNICATION WORKSPACE -->
+    <main id="home">
 
-        <!-- HOME / HERO SECTION -->
-        <section id="home" class="hero-section">
-
-            <div class="hero-content">
-                <p class="eyebrow">INDIAN SIGN LANGUAGE PLATFORM</p>
-
-                <h1>
-                    COMMUNICATION
-                    <span>WITHOUT</span>
-                    BARRIERS.
-                </h1>
-
-                <p class="hero-description">
-                    Connecting people through Indian Sign Language.
-                    Learn, communicate and make every conversation accessible.
-                </p>
-
-                <a href="#sign-detection" class="primary-btn">
-                    TRY SIGN DETECTION ↘
-                </a>
-            </div>
-
-            <div class="hero-label">
-                <span>ACCESSIBILITY FOR EVERYONE</span>
-                <span>01 / 09</span>
-            </div>
-
-        </section>
-
-
-        <!-- SIGN DETECTION SECTION -->
-        <section id="sign-detection" class="detection-section">
+        <section class="communication-section">
 
             <div class="section-heading">
-                <p class="eyebrow">INTERACTIVE EXPERIENCE / 01</p>
-                <h2>SIGN DETECTION</h2>
-                <p>Place your hands in front of the camera to begin.</p>
+                <p class="eyebrow">ACCESSIBLE COMMUNICATION PLATFORM</p>
+                <h1>COMMUNICATION HUB</h1>
+                <p>
+                    Bridging communication through Indian Sign Language,
+                    speech and visual sign translation.
+                </p>
             </div>
 
-            <div class="camera-workspace">
 
-                <div class="camera-header">
-                    <span>LIVE CAMERA FEED</span>
-                    <span id="cameraStatus">CAMERA OFFLINE</span>
+            <!-- COMMUNICATION MODE SWITCH -->
+            <div class="mode-switch-section">
+
+                <div class="mode-heading">
+                    <h2>SELECT COMMUNICATION MODE</h2>
+                    <p>Choose how you want to communicate.</p>
                 </div>
 
-                <div class="camera-container">
+                <div class="mode-switch" role="group"
+                     aria-label="Communication mode">
 
-                    <video id="cameraPreview" autoplay playsinline muted></video>
+                    <button class="mode-button active"
+                            id="signModeButton"
+                            type="button"
+                            aria-pressed="true"
+                            data-mode="sign">
+                        SIGN → TEXT & AUDIO
+                    </button>
 
-                    <div id="cameraPlaceholder" class="camera-placeholder">
-                        <span class="camera-symbol">[ + ]</span>
-                        <p>YOUR CAMERA PREVIEW WILL APPEAR HERE</p>
+                    <button class="mode-button"
+                            id="speechModeButton"
+                            type="button"
+                            aria-pressed="false"
+                            data-mode="speech">
+                        SPEECH / TEXT → SIGN
+                    </button>
+
+                </div>
+            </div>
+
+
+            <!-- SIGN TO TEXT AND AUDIO -->
+            <section id="signWorkspace"
+                     class="workspace active"
+                     aria-label="Sign language detection workspace">
+
+                <div class="workspace-heading">
+                    <div>
+                        <p class="eyebrow">MODE 01</p>
+                        <h2>SIGN LANGUAGE DETECTION</h2>
+                        <p>
+                            Perform Indian Sign Language gestures in front
+                            of your camera to generate text and audio output.
+                        </p>
+                    </div>
+
+                    <span class="status-indicator" id="cameraStatus">
+                        CAMERA OFFLINE
+                    </span>
+                </div>
+
+
+                <div class="detection-layout">
+
+                    <!-- CAMERA AREA -->
+                    <div class="camera-panel">
+
+                        <div class="panel-heading">
+                            <h3>LIVE CAMERA FEED</h3>
+                            <span>ISL RECOGNITION</span>
+                        </div>
+
+                        <div class="camera-preview">
+                            <video id="cameraPreview"
+                                   autoplay
+                                   playsinline
+                                   muted>
+                            </video>
+
+                            <div class="camera-placeholder"
+                                 id="cameraPlaceholder">
+                                <span class="camera-icon">⌖</span>
+                                <h3>CAMERA PREVIEW</h3>
+                                <p>
+                                    Enable your camera to begin
+                                    sign language detection.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="camera-controls">
+                            <button id="startCamera" class="button"
+                                    type="button">
+                                START CAMERA
+                            </button>
+
+                            <button id="stopCamera"
+                                    class="button button--ghost"
+                                    type="button" disabled>
+                                STOP CAMERA
+                            </button>
+                        </div>
+
+                    </div>
+
+
+                    <!-- DETECTION RESULTS -->
+                    <div class="results-panel">
+
+                        <div class="detected-text-panel">
+                            <div class="panel-heading">
+                                <h3>DETECTED TEXT</h3>
+                                <span>OUTPUT 01</span>
+                            </div>
+
+                            <p id="detectedText" aria-live="polite">
+                                Waiting for sign recognition...
+                            </p>
+                        </div>
+
+
+                        <div class="emotion-panel">
+                            <div class="panel-heading">
+                                <h3>EMOTION DETECTION</h3>
+                                <span>OUTPUT 02</span>
+                            </div>
+
+                            <p class="panel-description">
+                                Detected expression indicators.
+                            </p>
+
+                            <div id="emotionResults">
+                                <span class="emotion-item">Awaiting analysis</span>
+                            </div>
+                        </div>
+
+
+                        <div class="output-controls">
+
+                            <div class="output-card">
+                                <h3>HAND TRACKING</h3>
+                                <p>
+                                    Hand landmark tracking status.
+                                </p>
+                                <span id="handTrackingStatus">
+                                    WAITING FOR CAMERA
+                                </span>
+                            </div>
+
+                            <div class="output-card">
+                                <h3>VOICE OUTPUT</h3>
+                                <p>
+                                    Listen to the recognized text.
+                                </p>
+
+                                <button id="speakResult"
+                                        class="button button--ghost"
+                                        type="button">
+                                    PLAY AUDIO
+                                </button>
+                            </div>
+
+                        </div>
+
                     </div>
 
                 </div>
+            </section>
 
-                <div class="camera-controls">
-                    <button id="startCamera" class="primary-btn" type="button">
-                        START CAMERA
-                    </button>
 
-                    <button id="stopCamera" class="secondary-btn"
-                        type="button" disabled>
-                        STOP CAMERA
-                    </button>
+            <!-- SPEECH / TEXT TO SIGN -->
+            <section id="speechWorkspace"
+                     class="workspace"
+                     aria-label="Speech and text to sign workspace"
+                     hidden>
+
+                <div class="workspace-heading">
+                    <div>
+                        <p class="eyebrow">MODE 02</p>
+                        <h2>SPEECH / TEXT TO SIGN</h2>
+                        <p>
+                            Convert spoken or written communication
+                            into visual sign representations.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="reverse-layout">
+
+                    <div class="input-panel">
+                        <h3>ENTER YOUR MESSAGE</h3>
+
+                        <textarea id="messageInput"
+                                  placeholder="Type your message here..."
+                                  rows="5"
+                                  aria-label="Message to convert into sign language">
+                        </textarea>
+
+                        <div class="input-controls">
+                            <button id="convertText"
+                                    class="button"
+                                    type="button">
+                                CONVERT TO SIGN
+                            </button>
+
+                            <button id="startSpeech"
+                                    class="button button--ghost"
+                                    type="button">
+                                USE MICROPHONE
+                            </button>
+                        </div>
+
+                        <p id="speechStatus" aria-live="polite">
+                            Ready for your message.
+                        </p>
+                    </div>
+
+
+                    <div class="avatar-panel">
+                        <div class="panel-heading">
+                            <h3>3D SIGN LANGUAGE AVATAR</h3>
+                            <span>VISUAL OUTPUT</span>
+                        </div>
+
+                        <div id="avatarContainer">
+                            <p>
+                                Your 3D avatar and sign animations
+                                will appear here.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </section>
+
+
+        <!-- ABOUT -->
+        <section id="about" class="about-section">
+
+            <div class="section-heading">
+                <p class="eyebrow">ABOUT THE PROJECT</p>
+                <h2>MAKING COMMUNICATION MORE ACCESSIBLE</h2>
+            </div>
+
+            <div class="about-content">
+
+                <div class="about-image">
+                    <div class="image-placeholder">
+                        PROJECT IMAGE
+                    </div>
+                </div>
+
+                <div class="about-description">
+                    <h3>ABOUT SIGNCONNECT 360</h3>
+
+                    <p>
+                        SignConnect 360 is an inclusive communication
+                        platform designed to help bridge communication
+                        gaps between Indian Sign Language users and
+                        non-signers.
+                    </p>
+
+                    <p>
+                        By integrating sign language recognition,
+                        speech processing and 3D avatar-based
+                        visualization, the platform aims to make
+                        everyday communication more accessible,
+                        interactive and intuitive.
+                    </p>
                 </div>
 
             </div>
@@ -115,154 +326,26 @@
         </section>
 
 
-        <!-- FEATURES SECTION -->
-        <section id="features" class="features-section">
+        <!-- DEMO VIDEO -->
+        <section id="demo" class="demo-section">
 
             <div class="section-heading">
-                <p class="eyebrow">WHAT WE OFFER / 02</p>
-                <h2>OUR FEATURES</h2>
-            </div>
-
-            <div class="features-grid">
-
-                <article class="feature-card">
-                    <span class="card-number">01</span>
-                    <h3>Sign To Text</h3>
-                    <p>Convert Indian Sign Language gestures into readable text.</p>
-                </article>
-
-                <article class="feature-card">
-                    <span class="card-number">02</span>
-                    <h3>Text To Sign</h3>
-                    <p>Understand text through visual sign language demonstrations.</p>
-                </article>
-
-                <article class="feature-card">
-                    <span class="card-number">03</span>
-                    <h3>3D Avatar</h3>
-                    <p>Explore sign language through a full 3D human avatar.</p>
-                </article>
-
-                <article class="feature-card">
-                    <span class="card-number">04</span>
-                    <h3>Learn ISL</h3>
-                    <p>Discover and practise Indian Sign Language.</p>
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- WHY US SECTION -->
-        <section id="why-us" class="why-section">
-
-            <div class="section-heading">
-                <p class="eyebrow">OUR PURPOSE / 03</p>
-                <h2>WHY SIGNCONNECT 360?</h2>
-            </div>
-
-            <div class="why-content">
-                <h3>ACCESSIBILITY IS NOT AN OPTION. IT IS A RIGHT.</h3>
+                <p class="eyebrow">PROJECT WALKTHROUGH</p>
+                <h2>SEE SIGNCONNECT 360 IN ACTION</h2>
 
                 <p>
-                    We aim to make communication more inclusive by bringing
-                    technology and Indian Sign Language together.
+                    Explore how the platform supports communication
+                    through sign recognition and visual sign translation.
                 </p>
             </div>
 
-        </section>
-
-
-        <!-- TUTORIAL SECTION -->
-        <section id="tutorials" class="tutorial-section">
-
-            <div class="section-heading">
-                <p class="eyebrow">START LEARNING / 04</p>
-                <h2>LEARN SIGN LANGUAGE</h2>
-                <p>Take your first step towards learning ISL.</p>
-            </div>
-
-            <div class="tutorial-content">
-                <div class="tutorial-placeholder">
-                    <span>[ VIDEO / LESSON PREVIEW ]</span>
-                </div>
-
-                <div class="tutorial-info">
-                    <h3>LEARN. PRACTISE. COMMUNICATE.</h3>
-                    <p>Explore lessons designed to help you understand Indian Sign Language.</p>
-                    <a href="learning.html" class="primary-btn">EXPLORE LEARNING ↗</a>
+            <div class="demo-video">
+                <div class="video-placeholder">
+                    <span>▶</span>
+                    <p>PROJECT DEMONSTRATION</p>
+                    <small>Demo video will be added here.</small>
                 </div>
             </div>
-
-        </section>
-
-
-        <!-- REVIEWS SECTION -->
-        <section id="reviews" class="reviews-section">
-
-            <div class="section-heading">
-                <p class="eyebrow">COMMUNITY VOICES / 05</p>
-                <h2>WHAT PEOPLE SAY</h2>
-            </div>
-
-            <div class="reviews-content">
-                <p>YOUR EXPERIENCE MATTERS.</p>
-                <span>Community reviews will appear here.</span>
-            </div>
-
-        </section>
-
-
-        <!-- FAQ SECTION -->
-        <section id="faq" class="faq-section">
-
-            <div class="section-heading">
-                <p class="eyebrow">GOT QUESTIONS? / 06</p>
-                <h2>FREQUENTLY ASKED QUESTIONS</h2>
-            </div>
-
-            <div class="faq-list">
-
-                <details>
-                    <summary>What is SignConnect 360?</summary>
-                    <p>SignConnect 360 is an accessibility platform focused on Indian Sign Language.</p>
-                </details>
-
-                <details>
-                    <summary>What is Indian Sign Language?</summary>
-                    <p>Indian Sign Language (ISL) is a visual language used by many Deaf people in India.</p>
-                </details>
-
-                <details>
-                    <summary>Can beginners learn ISL here?</summary>
-                    <p>Yes. The learning platform is designed to support beginners.</p>
-                </details>
-
-                <details>
-                    <summary>Do I need a camera for sign detection?</summary>
-                    <p>Yes. A camera is needed for the live sign detection experience.</p>
-                </details>
-
-            </div>
-
-        </section>
-
-
-        <!-- CALL TO ACTION SECTION -->
-        <section class="cta-section">
-
-            <p class="eyebrow">BE PART OF THE CHANGE / 07</p>
-
-            <h2>
-                LET'S MAKE
-                <span>COMMUNICATION</span>
-                UNIVERSAL.
-            </h2>
-
-            <a href="learning.html" class="primary-btn">
-                START LEARNING ↗
-            </a>
 
         </section>
 
@@ -272,19 +355,27 @@
     <!-- FOOTER -->
     <footer class="footer">
 
-        <div class="footer-main">
+        <div class="footer-brand">
             <a href="#home" class="logo">
                 SIGNCONNECT<span>360</span>
             </a>
 
-            <p>BREAKING BARRIERS. CONNECTING PEOPLE.</p>
+            <p>
+                Building more accessible communication
+                through technology.
+            </p>
         </div>
 
-        <div class="footer-bottom">
-            <span>© 2026 SIGNCONNECT 360</span>
-            <span>BUILT FOR ACCESSIBILITY.</span>
-            <a href="#home">BACK TO TOP ↑</a>
+        <div class="footer-links">
+            <a href="#home">HOME</a>
+            <a href="#about">ABOUT</a>
+            <a href="#demo">DEMO</a>
+            <a href="learning.html">LEARNING PLATFORM</a>
         </div>
+
+        <p class="copyright">
+            © 2026 SignConnect 360. All rights reserved.
+        </p>
 
     </footer>
 
