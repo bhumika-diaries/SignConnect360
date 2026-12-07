@@ -218,7 +218,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const EMAILJS_PUBLIC_KEY = "HPcrk7bjaaQK0nu14";
     const EMAILJS_SERVICE_ID = "service_1n047vg";
     const EMAILJS_TEMPLATE_ID = "template_n1ccvan";
-    const THANK_YOU_TEMPLATE_ID = "template_1w6qf50";
+    const THANK_YOU_TEMPLATE_ID = "template_1w6qf5o";
 
     // Initialize EmailJS
     emailjs.init({

@@ -1360,3 +1360,31 @@ body::after {
 
 }
 
+/* LEARNING NAVIGATION BUTTON */
+
+.nav-learning-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    color: var(--green) !important;
+    border: 1px solid var(--green);
+    border-radius: 4px;
+    background: rgba(39, 233, 181, 0.07);
+    font-family: 'League Spartan', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.nav-learning-btn:hover {
+    background: var(--green);
+    color: var(--button-text) !important;
+    box-shadow: var(--glow);
+    transform: translateY(-2px);
+}
+
+.nav-learning-btn span {
+    font-size: 14px;
+}
