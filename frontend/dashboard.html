@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Learning | SignConnect 360</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+    <header class="dashboard-nav">
+        <a href="index.html" class="auth-logo">
+            SIGNCONNECT <span>360</span>
+        </a>
+
+        <button id="logoutButton" type="button">
+            LOG OUT
+        </button>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-welcome">
+            <p>YOUR LEARNING SPACE</p>
+
+            <h1>
+                Welcome back, <span id="userName">Learner</span>!
+            </h1>
+
+            <p>Continue your Indian Sign Language journey.</p>
+        </section>
+
+        <section class="dashboard-progress">
+            <h2>Your Learning Progress</h2>
+
+            <p>Courses enrolled: <span id="courseCount">0</span></p>
+
+            <p>Lessons completed: <span id="lessonCount">0</span></p>
+        </section>
+
+        <section class="dashboard-courses">
+            <h2>Continue Learning</h2>
+
+            <p>Your enrolled courses will appear here.</p>
+
+            <a href="learning.html">
+                EXPLORE COURSES
+            </a>
+        </section>
+
+    </main>
+
+    <p id="dashboardMessage" role="status"></p>
+
+    <script type="module" src="js/dashboard.js"></script>
+
+</body>
+</html>
