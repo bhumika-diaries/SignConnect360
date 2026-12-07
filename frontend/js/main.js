@@ -182,11 +182,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
+    
     // =====================================
-    // TEXT SUBMISSION PLACEHOLDER
+    // TEXT SUBMISSION + TEXT TO SPEECH
     // =====================================
 
     const convertTextBtn = document.getElementById("convertText");
+    const speakMessageBtn = document.getElementById("speakMessage");
 
     convertTextBtn?.addEventListener("click", () => {
         const text = messageInput?.value.trim();
@@ -203,6 +205,66 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Message ready. 3D sign animation will be connected later.";
         }
     });
+
+    function speakText(text, statusElement) {
+        if (!("speechSynthesis" in window)) {
+            if (statusElement) {
+                statusElement.textContent =
+                    "Text-to-speech is not supported in this browser.";
+            }
+            return;
+        }
+
+        window.speechSynthesis.cancel();
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "en-IN";
+        utterance.rate = 1;
+        utterance.pitch = 1;
+
+        utterance.onstart = () => {
+            if (statusElement) statusElement.textContent = "Speaking...";
+        };
+
+        utterance.onend = () => {
+            if (statusElement) statusElement.textContent = "Audio finished.";
+        };
+
+        utterance.onerror = () => {
+            if (statusElement) statusElement.textContent =
+                "Unable to play audio. Please try again.";
+        };
+
+        window.speechSynthesis.speak(utterance);
+    }
+
+    speakMessageBtn?.addEventListener("click", () => {
+        const text = messageInput?.value.trim();
+
+        if (!text) {
+            if (speechStatus) {
+                speechStatus.textContent = "Please enter a message first.";
+            }
+            return;
+        }
+
+        speakText(text, speechStatus);
+    });
+
+    // Play recognized sign text aloud
+    const speakResultBtn = document.getElementById("speakResult");
+
+    speakResultBtn?.addEventListener("click", () => {
+        const text = document.getElementById("detectedText")?.textContent.trim();
+
+        if (!text || text === "Waiting for sign recognition...") {
+            updateCameraStatus("No recognized text available to play yet.");
+            return;
+        }
+
+        speakText(text, cameraStatus);
+    });
+
 
 
     // =====================================
