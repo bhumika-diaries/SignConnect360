@@ -52,3 +52,41 @@ filterButtons.forEach((button) => {
 
     });
 });
+
+// =========================================
+// CONTINUE LEARNING — FIREBASE
+// =========================================
+
+const continueLearningBtn = document.getElementById("continueLearningBtn");
+
+onAuthStateChanged(auth, async (user) => {
+
+    if (!continueLearningBtn) return;
+
+    // Default destination for a new or logged-out learner
+    continueLearningBtn.href = "lesson.html";
+    continueLearningBtn.textContent = "START LEARNING ↗";
+
+    if (!user) return;
+
+    try {
+        const userRef = doc(db, "users", user.uid);
+        const userSnapshot = await getDoc(userRef);
+
+        if (!userSnapshot.exists()) return;
+
+        const userData = userSnapshot.data();
+
+        const lastLesson =
+            userData.learningProgress?.islFundamentals?.lastVisitedLesson;
+
+        if (lastLesson && lastLesson.lessonId === "lesson01") {
+            continueLearningBtn.href = "lesson.html";
+            continueLearningBtn.textContent = "RESUME LEARNING ↗";
+        }
+
+    } catch (error) {
+        console.error("Continue Learning error:", error);
+    }
+
+});
