@@ -1,3 +1,14 @@
+import { auth, db } from "./firebase.js";
+
+import {
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+import {
+    doc,
+    getDoc
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
 // =========================================
 // SIGNCONNECT 360 — MODULE DATA
 // =========================================
@@ -107,6 +118,7 @@ if (selectedModule) {
 
         const lessonCard = document.createElement("article");
         lessonCard.className = "module-lesson-card";
+        lessonCard.dataset.lessonId = lesson.id;
 
         lessonCard.innerHTML = `
             <div class="lesson-number">${String(index + 1).padStart(2, "0")}</div>
@@ -114,6 +126,7 @@ if (selectedModule) {
             <div class="lesson-information">
                 <h3>${lesson.title}</h3>
                 <span>${lesson.duration}</span>
+                <span class="lesson-status">NOT STARTED</span>
             </div>
 
             <a href="${lesson.link || '#'}"
@@ -128,4 +141,81 @@ if (selectedModule) {
 
     });
 
+}// =========================================
+// FIREBASE LESSON PROGRESS
+// =========================================
+
+const courseId = "islFundamentals";
+
+onAuthStateChanged(auth, async (user) => {
+
+    if (!user || !selectedModule) return;
+
+    try {
+        const userRef = doc(db, "users", user.uid);
+        const userSnap = await getDoc(userRef);
+
+        if (!userSnap.exists()) return;
+
+        const userData = userSnap.data();
+
+        const courseProgress =
+            userData.learningProgress?.[courseId] || {};
+
+        console.log("Module progress loaded:", courseProgress);
+        selectedModule.lessons.forEach((lesson) => {
+
+    const lessonCard = document.querySelector(
+        `[data-lesson-id="${lesson.id}"]`
+    );
+
+    if (!lessonCard) return;
+
+    const statusLabel = lessonCard.querySelector(".lesson-status");
+
+    const lessonProgress = courseProgress[lesson.id];
+
+    const lastVisited = courseProgress.lastVisitedLesson;
+
+if (lessonProgress?.completed === true) {
+
+    statusLabel.textContent = "COMPLETED ✓";
+    statusLabel.classList.add("completed");
+
+} else if (lastVisited?.lessonId === lesson.id) {
+
+    statusLabel.textContent = "IN PROGRESS";
+    statusLabel.classList.add("in-progress");
+
 }
+
+});
+
+        // =========================================
+        // UPDATE MODULE PROGRESS SUMMARY
+        // =========================================
+
+        const totalLessons = selectedModule.lessons.length;
+
+        const completedCount = selectedModule.lessons.filter(
+            lesson => courseProgress[lesson.id]?.completed === true
+        ).length;
+
+        const percentage = totalLessons > 0
+            ? Math.round((completedCount / totalLessons) * 100)
+            : 0;
+
+        document.getElementById("completedLessons").textContent =
+            `${completedCount} / ${totalLessons}`;
+
+        document.getElementById("progressPercentage").textContent =
+            `${percentage}%`;
+
+        document.getElementById("progressFill").style.width =
+            `${percentage}%`;
+            
+    } catch (error) {
+        console.error("Error loading module progress:", error);
+    }
+
+});

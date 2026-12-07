@@ -1326,20 +1326,60 @@ body::after {
 
 @media (max-width: 768px) {
 
-    .reviews-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
+    .course-hero {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 30px;
+        padding: 35px 5%;
+        width: 100%;
+        box-sizing: border-box;
     }
 
-    .review-card {
-        min-height: auto;
-        padding: 25px;
+    .course-hero-content {
+        width: 100%;
+        min-width: 0;
     }
 
-    .feedback-form {
-        gap: 15px;
+    .course-hero-content h1 {
+        font-size: clamp(38px, 10vw, 58px);
+        line-height: 1;
+        letter-spacing: -1.5px;
+        overflow-wrap: anywhere;
     }
 
+    .course-description {
+        font-size: 13px;
+    }
+
+    .course-meta {
+        gap: 12px;
+    }
+
+    .course-hero-visual {
+        width: 100%;
+        min-width: 0;
+        min-height: 240px;
+        padding: 25px 15px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-course-number {
+        font-size: clamp(65px, 20vw, 100px);
+        line-height: 1;
+        white-space: nowrap;
+    }
+
+    .course-hero-content,
+    .course-hero-visual {
+        min-width: 0;
+    }
 }
 
 @media (max-width: 480px) {

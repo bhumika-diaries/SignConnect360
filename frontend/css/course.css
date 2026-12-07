@@ -1,7 +1,12 @@
 
 /* =========================================
    SIGNCONNECT 360 — COURSE DETAILS
-   ========================================= */
+   RESPONSIVE STYLESHEET
+========================================= */
+
+/* =========================================
+   01. VARIABLES & BASE
+========================================= */
 
 :root {
     --course-bg: #051824;
@@ -13,22 +18,37 @@
     --course-border: rgba(39, 233, 181, 0.22);
 }
 
+* {
+    box-sizing: border-box;
+}
+
 body {
     background: var(--course-bg);
     color: var(--course-text);
+    margin: 0;
+    overflow-x: hidden;
 }
 
-/* NAVIGATION */
+img {
+    max-width: 100%;
+}
+
+
+/* =========================================
+   02. NAVIGATION
+========================================= */
 
 .course-nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 20px;
     padding: 20px 7%;
     border-bottom: 1px solid var(--course-border);
 }
 
 .learning-logo {
+    flex-shrink: 0;
     color: var(--course-text);
     font-family: 'League Spartan', sans-serif;
     font-size: 23px;
@@ -43,7 +63,9 @@ body {
 
 .course-nav nav {
     display: flex;
+    align-items: center;
     gap: 28px;
+    margin-left: auto;
 }
 
 .course-nav nav a,
@@ -53,6 +75,7 @@ body {
     font-weight: 800;
     letter-spacing: 1px;
     text-decoration: none;
+    white-space: nowrap;
     transition: 0.3s;
 }
 
@@ -62,13 +85,18 @@ body {
 }
 
 .course-login {
+    flex-shrink: 0;
     color: var(--course-green);
 }
 
-/* BREADCRUMB */
+
+/* =========================================
+   03. BREADCRUMB
+========================================= */
 
 .course-breadcrumb {
     display: flex;
+    flex-wrap: wrap;
     gap: 12px;
     padding: 25px 7%;
     color: var(--course-muted);
@@ -81,23 +109,30 @@ body {
     text-decoration: none;
 }
 
-/* HERO */
+/* =========================================
+   04. COURSE HERO
+========================================= */
 
 .course-hero {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 50px;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(25px, 5vw, 50px);
     align-items: center;
     padding: 55px 7% 85px;
     border-bottom: 1px solid var(--course-border);
 }
 
+.course-hero-content {
+    min-width: 0;
+}
+
 .course-hero-content h1 {
     font-family: 'League Spartan', sans-serif;
-    font-size: clamp(55px, 7vw, 85px);
+    font-size: clamp(45px, 7vw, 85px);
     line-height: 0.95;
     margin: 25px 0;
     letter-spacing: -2px;
+    overflow-wrap: anywhere;
 }
 
 .course-hero-content h1 span {
@@ -127,6 +162,9 @@ body {
 
 .primary-btn {
     display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 100%;
     padding: 14px 22px;
     background: var(--course-green);
     color: var(--course-bg);
@@ -144,56 +182,106 @@ body {
     box-shadow: 0 0 18px rgba(39,233,181,0.15);
 }
 
-/* HERO VISUAL */
+/* =========================================
+   05. HERO VISUAL — FLEXIBLE CARD
+========================================= */
 
 .course-hero-visual {
-    min-height: 340px;
     position: relative;
+    isolation: isolate;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
-    isolation: isolate;
+
+    width: 100%;
+    min-width: 0;
+    min-height: clamp(200px, 28vw, 340px);
+
+    aspect-ratio: 1.2 / 1;
+
+    padding: clamp(20px, 4vw, 45px);
+
     background:
-        radial-gradient(circle at center, rgba(39,233,181,0.18), transparent 55%),
+        radial-gradient(
+            circle at center,
+            rgba(39,233,181,0.18),
+            transparent 55%
+        ),
         linear-gradient(135deg, #203C4B, #102633);
+
     border: 1px solid var(--course-border);
+
+    box-sizing: border-box;
+    overflow: hidden;
 }
 
 .hero-visual-grid {
     position: absolute;
     inset: 0;
     z-index: -1;
+
     background-image:
-        linear-gradient(rgba(39,233,181,0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(39,233,181,0.08) 1px, transparent 1px);
+        linear-gradient(
+            rgba(39,233,181,0.08) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(39,233,181,0.08) 1px,
+            transparent 1px
+        );
+
     background-size: 28px 28px;
 }
 
 .hero-course-number {
+    display: block;
+    max-width: 100%;
+
     font-family: 'League Spartan', sans-serif;
-    font-size: 145px;
+    font-size: clamp(60px, 12vw, 145px);
     font-weight: 800;
+    line-height: 1;
+
     color: var(--course-green);
+    text-align: center;
+
+    white-space: nowrap;
+
     text-shadow: 0 0 35px rgba(39,233,181,0.25);
 }
 
 .course-hero-visual > p {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+
+    margin: 12px 0 0;
+    padding: 0;
+
     color: var(--course-muted);
-    font-size: 10px;
-    letter-spacing: 4px;
+    font-size: clamp(8px, 1.2vw, 10px);
+    line-height: 1.5;
+    letter-spacing: clamp(1px, 0.3vw, 4px);
+
+    text-align: center;
+    overflow-wrap: anywhere;
 }
 
 .hero-course-symbol {
     position: absolute;
-    top: 20px;
-    right: 25px;
-    font-size: 35px;
+    top: clamp(10px, 2vw, 20px);
+    right: clamp(10px, 2vw, 25px);
+
+    font-size: clamp(20px, 3vw, 35px);
     color: var(--course-green);
 }
 
-/* SECTION HEADINGS */
+/* =========================================
+   06. SECTION HEADINGS
+========================================= */
 
 .course-progress-section,
 .course-content-section {
@@ -202,8 +290,9 @@ body {
 
 .course-section-heading {
     display: flex;
-    align-items: end;
+    align-items: flex-end;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 20px;
     margin-bottom: 30px;
 }
@@ -215,7 +304,9 @@ body {
     margin: 10px 0 0;
 }
 
-/* PROGRESS */
+/* =========================================
+   07. COURSE PROGRESS
+========================================= */
 
 .completion-value {
     color: var(--course-green);
@@ -239,14 +330,18 @@ body {
 .progress-details {
     display: flex;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 15px;
     margin-top: 15px;
+
     color: var(--course-muted);
     font-size: 10px;
     letter-spacing: 1px;
 }
 
-/* MODULES */
+/* =========================================
+   08. COURSE MODULES
+========================================= */
 
 .course-content-section {
     background: rgba(22,41,54,0.4);
@@ -260,12 +355,15 @@ body {
 
 .module-card {
     display: grid;
-    grid-template-columns: 65px 1fr auto;
+    grid-template-columns: 65px minmax(0, 1fr) auto;
     align-items: center;
     gap: 25px;
+
     padding: 25px;
+
     background: var(--course-surface);
     border: 1px solid var(--course-border);
+
     transition: 0.3s;
 }
 
@@ -281,6 +379,10 @@ body {
     color: var(--course-green);
 }
 
+.module-information {
+    min-width: 0;
+}
+
 .module-information > span {
     color: var(--course-green);
     font-size: 10px;
@@ -292,6 +394,7 @@ body {
     font-family: 'League Spartan', sans-serif;
     font-size: 22px;
     margin: 10px 0;
+    overflow-wrap: anywhere;
 }
 
 .module-information p {
@@ -313,20 +416,27 @@ body {
     font-weight: 800;
     text-decoration: none;
     letter-spacing: 1px;
+    white-space: nowrap;
 }
 
-/* CHEAT SHEET */
+/* =========================================
+   09. CHEAT SHEET
+========================================= */
 
 .cheatsheet-section {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 45px;
     align-items: center;
     padding: 75px 7%;
 }
 
+.cheatsheet-content {
+    min-width: 0;
+}
+
 .cheatsheet-content h2 {
-    font-size: 48px;
+    font-size: clamp(35px, 5vw, 48px);
     line-height: 0.95;
     margin: 20px 0;
 }
@@ -341,13 +451,19 @@ body {
 
 .secondary-btn {
     display: inline-flex;
+    justify-content: center;
+    max-width: 100%;
+
     padding: 13px 20px;
+
     color: var(--course-green);
     border: 1px solid var(--course-green);
+
     text-decoration: none;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 1px;
+
     transition: 0.3s;
 }
 
@@ -357,9 +473,11 @@ body {
 }
 
 .cheatsheet-visual {
+    min-width: 0;
     min-height: 270px;
     position: relative;
     padding: 30px;
+
     background: var(--course-surface);
     border: 1px solid var(--course-border);
     overflow: hidden;
@@ -386,12 +504,15 @@ body {
     position: absolute;
     right: 25px;
     bottom: 15px;
+
     color: var(--course-green);
     font-size: 75px;
     opacity: 0.5;
 }
 
-/* FOOTER */
+/* =========================================
+   10. FOOTER
+========================================= */
 
 .learning-footer {
     display: flex;
@@ -399,6 +520,7 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 20px;
+
     padding: 35px 7%;
     border-top: 1px solid var(--course-border);
 }
@@ -410,23 +532,38 @@ body {
     letter-spacing: 1px;
 }
 
-/* RESPONSIVE */
+/* =========================================
+   11. TABLET RESPONSIVENESS
+========================================= */
 
 @media (max-width: 900px) {
+
     .course-hero {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 35px;
     }
 
     .course-hero-visual {
-        min-height: 260px;
+        width: 100%;
+        aspect-ratio: 1.7 / 1;
+        min-height: 220px;
+    }
+
+    .hero-course-number {
+        font-size: clamp(70px, 14vw, 120px);
     }
 
     .cheatsheet-section {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
+/* =========================================
+   12. MOBILE RESPONSIVENESS
+========================================= */
+
 @media (max-width: 600px) {
+
     .course-nav {
         flex-wrap: wrap;
         gap: 18px;
@@ -452,39 +589,134 @@ body {
     .course-progress-section,
     .course-content-section,
     .cheatsheet-section {
-        padding: 45px 5%;
+        padding: 40px 5%;
+    }
+
+    .course-hero {
+        gap: 30px;
     }
 
     .course-hero-content h1 {
-        font-size: 55px;
+        font-size: clamp(42px, 11vw, 55px);
     }
 
-    .module-card {
-        grid-template-columns: 45px 1fr;
-        gap: 15px;
-        padding: 18px;
-    }
-
-    .module-action {
-        grid-column: 2;
-    }
-
-    .progress-details {
-        flex-direction: column;
+    .course-description {
+        font-size: 13px;
     }
 
     .course-meta {
         gap: 12px;
     }
 
+    /* Flexible visual card */
+
+    .course-hero-visual {
+        width: 100%;
+        min-height: 190px;
+        aspect-ratio: 1.4 / 1;
+        padding: 25px 15px;
+    }
+
+    .hero-course-number {
+        font-size: clamp(55px, 18vw, 90px);
+    }
+
+    .course-hero-visual > p {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+        overflow-wrap: anywhere;
+    }
+
+    .hero-course-symbol {
+        top: 10px;
+        right: 12px;
+        font-size: 22px;
+    }
+
+    /* Module cards */
+
+    .module-card {
+        grid-template-columns: 45px minmax(0, 1fr);
+        gap: 15px;
+        padding: 18px;
+    }
+
+    .module-number {
+        font-size: 30px;
+    }
+
+    .module-information h3 {
+        font-size: 19px;
+    }
+
+    .module-action {
+        grid-column: 2;
+        justify-self: start;
+    }
+
+    /* Progress */
+
+    .progress-details {
+        flex-direction: column;
+    }
+
+    /* Footer */
+
     .learning-footer {
         flex-direction: column;
         align-items: flex-start;
         padding: 30px 5%;
     }
+
+    .cheatsheet-visual {
+        min-height: 220px;
+        padding: 22px;
+    }
 }
 
+/* =========================================
+   13. EXTRA SMALL SCREENS
+========================================= */
+
+@media (max-width: 360px) {
+
+    .course-hero {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .course-hero-content h1 {
+        font-size: 40px;
+    }
+
+    .course-hero-visual {
+        min-height: 180px;
+        aspect-ratio: 1.25 / 1;
+        padding: 20px 10px;
+    }
+
+    .hero-course-number {
+        font-size: clamp(50px, 17vw, 65px);
+    }
+
+    .course-hero-visual > p {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .module-card {
+        grid-template-columns: 35px minmax(0, 1fr);
+        gap: 12px;
+        padding: 14px;
+    }
+}
+
+/* =========================================
+   14. REDUCED MOTION
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
+
     .module-card,
     .primary-btn,
     .secondary-btn {

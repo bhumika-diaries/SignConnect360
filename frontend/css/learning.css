@@ -15,6 +15,10 @@
 
 /* GENERAL */
 
+* {
+    box-sizing: border-box;
+}
+
 body {
     background: var(--learn-bg);
     color: var(--learn-text);
@@ -36,6 +40,7 @@ body {
     font-weight: 800;
     text-decoration: none;
     letter-spacing: 1px;
+    flex-shrink: 0;
 }
 
 .learning-logo span {
@@ -150,65 +155,67 @@ body {
     border-color: var(--learn-green);
 }
 
+/* HELLO VISUAL — FIXED RESPONSIVE SQUARE */
+
 .hero-visual {
-    min-height: 330px;
+    min-height: 340px;
+    width: 100%;
+    max-width: 420px;
+    min-width: 0;
     position: relative;
     display: flex;
-    align-items: center;
+    flex-direction: column;
     justify-content: center;
-    background:
-        linear-gradient(135deg, rgba(39,233,181,0.08), transparent),
-        var(--learn-surface);
-    border: 1px solid var(--learn-border);
+    align-items: center;
     overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(circle at center, rgba(39,233,181,0.18), transparent 55%),
+        linear-gradient(135deg, #203C4B, #102633);
+    border: 1px solid var(--learn-border);
+    box-sizing: border-box;
+    justify-self: center;
 }
 
-.hero-visual::before,
-.hero-visual::after {
-    content: "";
+.hero-visual-grid {
     position: absolute;
-    width: 180px;
-    height: 180px;
-    border: 1px solid rgba(39,233,181,0.15);
-    transform: rotate(45deg);
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(rgba(39,233,181,0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(39,233,181,0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
 }
 
-.hero-visual::after {
-    width: 260px;
-    height: 260px;
-}
-
-.hero-visual-label {
-    position: absolute;
-    top: 20px;
-    left: 20px;
+.hero-course-number {
+    font-family: 'League Spartan', sans-serif;
+    font-size: clamp(48px, 7vw, 85px);
+    font-weight: 800;
+    line-height: 1;
     color: var(--learn-green);
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-.hero-visual-content {
+    text-shadow: 0 0 25px rgba(39,233,181,0.3);
+    max-width: 100%;
+    white-space: nowrap;
     position: relative;
     z-index: 1;
-    text-align: center;
 }
 
-.hero-visual-content span:first-child {
-    display: block;
-    font-family: 'League Spartan', sans-serif;
-    font-size: 75px;
-    font-weight: 800;
-    color: var(--learn-green);
-}
-
-.visual-symbol {
-    font-size: 45px;
-}
-
-.hero-visual-content p {
+.hero-visual > p {
     color: var(--learn-muted);
     font-size: 10px;
     letter-spacing: 3px;
+    text-align: center;
+    margin-top: 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-course-symbol {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 35px;
+    color: var(--learn-green);
 }
 
 /* SECTION LAYOUT */
@@ -252,6 +259,7 @@ body {
 
 .continue-info {
     padding: 35px;
+    min-width: 0;
 }
 
 .course-level,
@@ -303,7 +311,7 @@ body {
 
 .continue-visual span {
     font-family: 'League Spartan', sans-serif;
-    font-size: 100px;
+    font-size: clamp(60px, 10vw, 100px);
     color: var(--learn-green);
     opacity: 0.8;
 }
@@ -324,6 +332,7 @@ body {
 }
 
 .course-card {
+    min-width: 0;
     background: var(--learn-surface);
     border: 1px solid var(--learn-border);
     transition: 0.3s;
@@ -335,10 +344,7 @@ body {
     box-shadow: 0 10px 30px rgba(0,0,0,0.2);
 }
 
-
-/* =========================================
-   FUTURISTIC COURSE CARD BACKGROUNDS
-   ========================================= */
+/* FUTURISTIC COURSE CARD BACKGROUNDS */
 
 .course-card-visual {
     min-height: 175px;
@@ -353,7 +359,6 @@ body {
     border-bottom: 1px solid var(--learn-border);
 }
 
-/* Futuristic grid pattern */
 .course-card-visual::before {
     content: "";
     position: absolute;
@@ -366,7 +371,6 @@ body {
     mask-image: linear-gradient(135deg, black, transparent 90%);
 }
 
-/* Decorative holographic circle */
 .course-card-visual::after {
     content: "";
     position: absolute;
@@ -404,6 +408,7 @@ body {
 }
 
 /* 01 — ISL FUNDAMENTALS */
+
 .visual-one {
     background:
         radial-gradient(circle at 80% 30%, rgba(39,233,181,0.2), transparent 35%),
@@ -411,6 +416,7 @@ body {
 }
 
 /* 02 — ISL ALPHABET */
+
 .visual-two {
     background:
         radial-gradient(circle at 75% 45%, rgba(80,150,180,0.25), transparent 40%),
@@ -423,6 +429,7 @@ body {
 }
 
 /* 03 — NUMBERS */
+
 .visual-three {
     background:
         radial-gradient(circle at 80% 30%, rgba(39,233,181,0.17), transparent 35%),
@@ -435,6 +442,7 @@ body {
 }
 
 /* 04 — EVERYDAY WORDS */
+
 .visual-four {
     background:
         radial-gradient(circle at 80% 35%, rgba(90,160,180,0.2), transparent 40%),
@@ -449,6 +457,7 @@ body {
 }
 
 /* 05 — CONVERSATIONS */
+
 .visual-five {
     background:
         radial-gradient(circle at 75% 35%, rgba(39,233,181,0.2), transparent 40%),
@@ -461,6 +470,7 @@ body {
 }
 
 /* 06 — ADVANCED COMMUNICATION */
+
 .visual-six {
     background:
         radial-gradient(circle at 80% 35%, rgba(90,150,180,0.2), transparent 40%),
@@ -551,9 +561,10 @@ body {
     letter-spacing: 1px;
 }
 
-/* RESPONSIVE */
+/* TABLETS */
 
 @media (max-width: 900px) {
+
     .learning-nav {
         flex-wrap: wrap;
         gap: 20px;
@@ -572,7 +583,9 @@ body {
     }
 
     .hero-visual {
-        min-height: 260px;
+        width: 100%;
+        max-width: 420px;
+        justify-self: center;
     }
 
     .course-grid {
@@ -580,7 +593,10 @@ body {
     }
 }
 
+/* MOBILE */
+
 @media (max-width: 600px) {
+
     .learning-nav {
         padding: 18px 5%;
     }
@@ -602,6 +618,33 @@ body {
 
     .learning-hero h1 {
         font-size: 52px;
+    }
+
+    .hero-visual {
+    min-height: 260px;
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.hero-course-number {
+    font-size: clamp(42px, 11vw, 65px);
+}
+
+    .hero-visual-label {
+        top: 14px;
+        left: 14px;
+        right: 14px;
+    }
+
+    .hero-visual-content span:first-child {
+        font-size: clamp(35px, 10vw, 55px);
+    }
+
+    .hero-visual-content p {
+        font-size: 9px;
+        letter-spacing: 1.5px;
     }
 
     .section-heading {
@@ -633,7 +676,37 @@ body {
     }
 }
 
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+
+    .hero-visual {
+        padding: 15px;
+    }
+
+    .hero-visual-content span:first-child {
+        font-size: 34px;
+    }
+
+    .hero-visual-content p {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .learning-hero h1 {
+        font-size: 43px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* REDUCED MOTION */
+
 @media (prefers-reduced-motion: reduce) {
+
     .course-card,
     .nav-signup,
     .primary-btn,
