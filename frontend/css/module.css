@@ -1,0 +1,140 @@
+/* =========================================
+   MODULE PAGE
+========================================= */
+
+.module-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 8%;
+    border-bottom: 1px solid rgba(39, 233, 181, 0.15);
+}
+
+.back-link {
+    color: #27E9B5;
+    text-decoration: none;
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.module-page {
+    width: 84%;
+    max-width: 1200px;
+    margin: 70px auto;
+}
+
+.module-hero {
+    padding: 55px;
+    background: linear-gradient(135deg, #162936, #051824);
+    border: 1px solid rgba(39, 233, 181, 0.2);
+    border-radius: 16px;
+    margin-bottom: 65px;
+}
+
+.module-hero h1 {
+    color: #ffffff;
+    font-size: clamp(30px, 5vw, 52px);
+    margin: 18px 0;
+}
+
+.module-hero > p:not(.section-tag) {
+    color: #aabac5;
+    max-width: 650px;
+    line-height: 1.8;
+}
+
+.module-meta {
+    display: flex;
+    gap: 25px;
+    margin-top: 28px;
+    color: #27E9B5;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.module-lessons {
+    margin-bottom: 80px;
+}
+
+.lesson-list {
+    display: grid;
+    gap: 16px;
+    margin-top: 30px;
+}
+
+.module-lesson-card {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 25px;
+    background: #162936;
+    border: 1px solid rgba(59, 82, 101, 0.5);
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.module-lesson-card:hover {
+    border-color: #27E9B5;
+    transform: translateY(-3px);
+}
+
+.lesson-number {
+    color: #27E9B5;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.lesson-information {
+    flex: 1;
+}
+
+.lesson-information h3 {
+    color: #ffffff;
+    margin: 0 0 8px;
+}
+
+.lesson-information span {
+    color: #91a5b3;
+    font-size: 12px;
+}
+
+.module-lesson-action {
+    color: #27E9B5;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .module-navbar {
+        padding: 20px 5%;
+    }
+
+    .module-page {
+        width: 90%;
+        margin: 40px auto;
+    }
+
+    .module-hero {
+        padding: 28px;
+    }
+
+    .module-lesson-card {
+        gap: 14px;
+        padding: 18px;
+    }
+
+    .lesson-information h3 {
+        font-size: 14px;
+    }
+
+    .module-lesson-action {
+        font-size: 10px;
+    }
+
+}

@@ -73,3 +73,31 @@ onAuthStateChanged(auth, async (user) => {
     }
 
 });
+
+// =========================================
+// CLICKABLE MODULE CARDS
+// =========================================
+
+document.querySelectorAll(".module-card[data-module-url]").forEach(card => {
+
+    card.addEventListener("click", (event) => {
+
+        // Keep the existing OPEN link working normally
+        if (event.target.closest("a")) return;
+
+        window.location.href = card.dataset.moduleUrl;
+
+    });
+
+    card.addEventListener("keydown", (event) => {
+
+        if (event.target !== card) return;
+
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            window.location.href = card.dataset.moduleUrl;
+        }
+
+    });
+
+});
