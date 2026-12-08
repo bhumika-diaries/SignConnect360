@@ -378,12 +378,30 @@
 
                         <div id="avatarContainer">
 
-                            <p>
-                                Your 3D avatar and sign animations
-                                will appear here.
-                            </p>
+    <div class="avatar-loading" id="avatarLoading">
+        <span class="avatar-loading-icon">✧</span>
+        <h3>3D AVATAR</h3>
+        <p>Your human avatar will appear here.</p>
+        <span class="avatar-status">MODEL NOT LOADED</span>
+    </div>
 
-                        </div>
+</div>
+
+<div class="avatar-controls">
+
+    <button id="playAvatar" class="button" type="button">
+        ▶ PLAY
+    </button>
+
+    <button id="pauseAvatar" class="button button--ghost" type="button">
+        ⏸ PAUSE
+    </button>
+
+    <button id="replayAvatar" class="button button--ghost" type="button">
+        ↻ REPLAY
+    </button>
+
+</div>
 
                     </div>
 
@@ -1066,9 +1084,18 @@
     <!-- EmailJS Library -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    }
+}
+</script>
+
 <!-- Project JavaScript -->
 <script src="js/theme.js"></script>
 <script src="js/main.js"></script>
+<script type="module" src="js/avatar.js"></script>
 
 </body>
 </html>
